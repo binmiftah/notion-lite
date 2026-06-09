@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #191919;
+  --foreground: #f4f4f5;
 }
 
 @theme inline {
@@ -12,15 +12,109 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background-color: rgb(99 102 241 / 0.3);
+}
+
+.notion-content-editable {
+  position: relative;
+}
+
+.notion-content-editable:focus {
+  outline: none;
+}
+
+.notion-content-editable p.is-empty::before,
+.notion-content-editable h1.is-empty::before,
+.notion-content-editable h2.is-empty::before,
+.notion-content-editable h3.is-empty::before,
+.notion-content-editable blockquote.is-empty::before {
+  content: attr(data-placeholder);
+  color: rgb(113 113 122);
+  pointer-events: none;
+  float: left;
+  height: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.notion-content-editable:focus-within p.is-empty::before,
+.notion-content-editable:focus-within h1.is-empty::before,
+.notion-content-editable:focus-within h2.is-empty::before,
+.notion-content-editable:focus-within h3.is-empty::before,
+.notion-content-editable:focus-within blockquote.is-empty::before {
+  opacity: 1;
+}
+
+.notion-checklist {
+  list-style: none;
+  padding-left: 0;
+}
+
+.notion-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.notion-checklist input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.35rem;
+  border: 1.5px solid rgb(113 113 122);
+  border-radius: 0.25rem;
+  background: transparent;
+  accent-color: rgb(99 102 241);
+  cursor: pointer;
+}
+
+.notion-checklist-checked,
+.notion-checklist li[role="checkbox"][aria-checked="true"] > span,
+.notion-checklist li[aria-checked="true"] .notion-listitem {
+  text-decoration: line-through;
+  color: rgb(113 113 122);
+  opacity: 0.75;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-in {
+  animation: fade-in 0.15s ease-out;
+}
+
+.floating-toolbar,
+.slash-menu {
+  user-select: none;
+}
+
+.notion-editor pre,
+.notion-code {
+  tab-size: 2;
+}
+
+.notion-quote {
+  border-left: 4px solid rgb(82 82 91);
+  padding-left: 1rem;
 }
